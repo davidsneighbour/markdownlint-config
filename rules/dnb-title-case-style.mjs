@@ -4,7 +4,7 @@
  * `dnb-title-case-style`: heading letter case that keeps proper nouns,
  * in-word dots, and trailing attribute blocks.
  *
- * Wraps `markdownlint-rule-title-case-style` and corrects its result:
+ * Wraps `title-case-style` (`./title-case-style.mjs`) and corrects its result:
  *
  * - A `.` inside a word (`AGENTS.md`, `index.html`, `example.com`) is not a
  *   sentence end. The wrapped rule treats every `.` as one.
@@ -24,7 +24,7 @@
  *                list order (a later entry can override an earlier one).
  */
 
-import titleCaseStyle from "markdownlint-rule-title-case-style";
+import titleCaseStyle from "./title-case-style.mjs";
 
 /**
  * @typedef {import("markdownlint").MarkdownItToken} MarkdownItToken
@@ -216,7 +216,10 @@ const dnbTitleCaseStyle = {
                   candidate.content.toLowerCase() === insertText.toLowerCase(),
               );
         if (insertText === undefined || text === undefined) {
-          onError({ lineNumber: error.lineNumber, detail: error.detail });
+          onError({
+            lineNumber: error.lineNumber,
+            ...(error.detail === undefined ? {} : { detail: error.detail }),
+          });
           return;
         }
         text.reported = true;

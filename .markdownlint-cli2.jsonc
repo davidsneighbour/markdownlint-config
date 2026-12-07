@@ -5,7 +5,7 @@
     "@github/markdownlint-github",
     "markdownlint-rule-relative-links",
     "markdownlint-rule-search-replace",
-    "markdownlint-rule-title-case-style",
+    "./rules/title-case-style.mjs",
     "./rules/dnb-title-case-style.mjs"
   ],
   "config": {
@@ -130,7 +130,8 @@
       ]
     },
     // replaced by dnb-title-case-style, which wraps it
-    // @see https://www.npmjs.com/package/markdownlint-rule-title-case-style
+    // vendored from markdownlint-rule-title-case-style 0.4.3, see rules/title-case-style.mjs
+    // @see https://github.com/davidsneighbour/markdownlint-config#title-case-style
     "title-case-style": false,
     // heading letter case that keeps proper nouns, in-word dots (`AGENTS.md`),
     // and trailing attribute blocks (`{.mt-5}`)

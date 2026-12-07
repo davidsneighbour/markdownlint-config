@@ -12,13 +12,13 @@
   "bugs": "https://github.com/davidsneighbour/markdownlint-config/issues",
   "homepage": "https://github.com/davidsneighbour/markdownlint-config#readme",
   "dependencies": {
-    "@github/markdownlint-github": "^0.8.4",
-    "markdownlint": "^0.41.1",
-    "markdownlint-cli2": "^0.23.3",
+    "@github/markdownlint-github": "^0.8.5",
+    "markdownlint": "^0.42.2",
+    "markdownlint-cli2": "^0.24.2",
     "markdownlint-rule-extended-ascii": "^0.2.1",
-    "markdownlint-rule-relative-links": "^5.1.3",
+    "markdownlint-rule-relative-links": "^5.1.4",
     "markdownlint-rule-search-replace": "^1.2.0",
-    "markdownlint-rule-title-case-style": "^0.4.3"
+    "title-case": "^4.3.2"
   },
   "devDependencies": {
     "@dnbhq/release-config": "2.0.0",
@@ -26,7 +26,7 @@
     "@release-it/conventional-changelog": "12.0.0",
     "@types/node": "26.6.4",
     "lint-staged": "17.3.0",
-    "markdown-it": "15.0.1",
+    "markdown-it": "15.0.3",
     "release-it": "21.0.2",
     "simple-git-hooks": "2.14.0",
     "typescript": "7.0.2"
@@ -54,9 +54,6 @@
     "LICENSE"
   ],
   "overrides": {
-    "markdownlint-rule-title-case-style": {
-      "markdownlint": "$markdownlint"
-    },
     "get-uri": {
       "basic-ftp": "^6.2.1"
     },
