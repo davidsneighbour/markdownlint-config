@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1](https://github.com/davidsneighbour/markdownlint-config/compare/v2.0.0...v2.0.1) (2026-12-07)
+
+### Fix
+
+* **deps:** remove vulnerable markdown-it versions from consumer installs ([8ff105b](https://github.com/davidsneighbour/markdownlint-config/commit/8ff105bae12bfe9b2f0cb5019cf23a492734dfa2))
+
 ## [2.0.0](https://github.com/davidsneighbour/markdownlint-config/compare/v1.0.0...v2.0.0) (2026-10-02)
 
 ### Build
