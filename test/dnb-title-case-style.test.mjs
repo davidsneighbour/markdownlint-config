@@ -36,6 +36,8 @@ const run = async (markdown, config = { ignore: ["JavaScript"], properNouns }) =
 describe("dnb-title-case-style", () => {
   /** @type {[string, string][]} Heading and expected result after fixing. */
   const fixedCases = [
+    ["## This Heading Is Wrong", "## This heading is wrong"],
+    ["## GitHub vs. gitLab: Other Tools", "## GitHub vs. gitLab: other tools"],
     ["## Island hopping samui-style {.mt-5}", "## Island hopping Samui-style {.mt-5}"],
     [
       "## This Heading Is Wrong {#custom-id .text-center}",
@@ -58,6 +60,11 @@ describe("dnb-title-case-style", () => {
   }
 
   const acceptedCases = [
+    "## Fixed-fill and themeable SVGs",
+    "## Suggested GitHub issue template",
+    "## System design vs. display design",
+    "## Formats e.g. text, i.e. plain text etc. and more",
+    "## iPhone and eBay in project names",
     "## Island hopping Samui-style {.mt-5}",
     "# AGENTS.md",
     "## Notes on index.html",
@@ -81,8 +88,14 @@ describe("dnb-title-case-style", () => {
   });
 
   it("passes ignore through to the wrapped rule", async () => {
-    const { fixed } = await run("## Learn JavaScript basics\n", {});
-    assert.equal(fixed, "## Learn javaScript basics\n");
+    const heading = "## Learn Python basics\n";
+    assert.equal((await run(heading, {})).fixed, "## Learn python basics\n");
+    assert.equal((await run(heading, { ignore: ["Python"] })).fixed, heading);
+  });
+
+  it("lets a configured proper noun override mixed-case spelling", async () => {
+    const { fixed } = await run("## Use GitHUB here\n", { properNouns: ["GitHub"] });
+    assert.equal(fixed, "## Use GitHub here\n");
   });
 
   it("applies proper nouns in list order", async () => {

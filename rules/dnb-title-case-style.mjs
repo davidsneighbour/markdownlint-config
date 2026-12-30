@@ -86,6 +86,29 @@ const restoreAttributeBlock = (expected, actual) => {
 };
 
 /**
+ * Keep a word's original casing for internal capitals and after common
+ * abbreviations. Use the same offset guard as restoreInWordDots.
+ *
+ * @param {string} expected
+ * @param {string} actual
+ */
+const restoreSentenceWords = (expected, actual) => {
+  if (expected.length !== actual.length) {
+    return expected;
+  }
+  return expected.replace(/[\p{L}\d]+/gu, (word, /** @type {number} */ offset) => {
+    const original = actual.slice(offset, offset + word.length);
+    if (word === original) {
+      return word;
+    }
+    const afterAbbreviation = /(?:^|\s)(?:vs|etc|e\.g|i\.e)\.\s+$/iu.test(
+      actual.slice(0, offset),
+    );
+    return /.\p{Lu}/u.test(original) || afterAbbreviation ? original : word;
+  });
+};
+
+/**
  * The expected heading text, corrected for proper nouns, in-word dots, and
  * attribute blocks.
  *
@@ -223,7 +246,11 @@ const dnbTitleCaseStyle = {
           return;
         }
         text.reported = true;
-        const expected = correct(insertText, text.content, properNouns);
+        const expected = correct(
+          inner["case"] === "title" ? insertText : restoreSentenceWords(insertText, text.content),
+          text.content,
+          properNouns,
+        );
         if (expected !== text.content) {
           report(text, expected);
         }
