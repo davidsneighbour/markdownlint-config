@@ -141,7 +141,8 @@ This only standardises the marker style. It does not mean horizontal rules shoul
 
 The rule wraps `title-case-style` and corrects its result:
 
-* A `.` inside a word is not a sentence end. `AGENTS.md`, `index.html`, and `example.com` keep their spelling. A `.` followed by a space still ends a sentence.
+* A `.` inside a word is not a sentence end. `AGENTS.md`, `index.html`, and `example.com` keep their spelling. In sentence case, `vs.`, `e.g.`, `i.e.`, and `etc.` also preserve the following word. Other full stops followed by a space still end a sentence.
+* In sentence case, words with an upper-case letter after the first character keep their spelling (`GitHub`, `SVGs`, `iPhone`). An explicit `properNouns` spelling takes precedence.
 * Words and phrases in `properNouns` keep their spelling, also inside compounds such as `Samui-style`. Headings that are otherwise correct are checked for them too, so `koh samui` is reported.
 * A trailing attribute block such as `{.mt-5}` or `{#custom-id .text-center}` (Hugo and other Goldmark-based tools) is kept as written.
 * When the heading text is not on the line as written, for example with `&amp;`, the rule reports the error without an automatic fix. `title-case-style` throws an exception in this case.
