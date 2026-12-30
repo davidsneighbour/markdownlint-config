@@ -93,18 +93,21 @@ const restoreAttributeBlock = (expected, actual) => {
  * @param {string} actual
  */
 const restoreSentenceWords = (expected, actual) => {
-  if (expected.length !== actual.length) {
+  if (expected === actual || expected.length !== actual.length) {
     return expected;
+  }
+  // Match once per heading, even when many words change case. A lookbehind
+  // lets adjacent abbreviations share the whitespace between them.
+  const afterAbbreviation = new Set();
+  for (const match of actual.matchAll(/(?<!\S)(?:vs|etc|e\.g|i\.e)\.\s+/giu)) {
+    afterAbbreviation.add(match.index + match[0].length);
   }
   return expected.replace(/[\p{L}\d]+/gu, (word, /** @type {number} */ offset) => {
     const original = actual.slice(offset, offset + word.length);
     if (word === original) {
       return word;
     }
-    const afterAbbreviation = /(?:^|\s)(?:vs|etc|e\.g|i\.e)\.\s+$/iu.test(
-      actual.slice(0, offset),
-    );
-    return /.\p{Lu}/u.test(original) || afterAbbreviation ? original : word;
+    return /.\p{Lu}/u.test(original) || afterAbbreviation.has(offset) ? original : word;
   });
 };
 

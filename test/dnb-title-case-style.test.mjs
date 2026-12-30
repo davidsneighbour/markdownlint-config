@@ -64,6 +64,7 @@ describe("dnb-title-case-style", () => {
     "## Suggested GitHub issue template",
     "## System design vs. display design",
     "## Formats e.g. text, i.e. plain text etc. and more",
+    "## Compare vs. e.g. this case",
     "## iPhone and eBay in project names",
     "## Island hopping Samui-style {.mt-5}",
     "# AGENTS.md",
